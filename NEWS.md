@@ -1,5 +1,9 @@
 # monarchr 2.99.2
 
+## Bug fixes
+
+* `monarch_semsim()` now handles nodes present in both input graphs correctly: the shared node appears once (previously it could be duplicated when user-added node columns differed between the graphs), with a single self-match edge when `include_reverse = TRUE` (#31).
+
 ## Other changes
 
 * Example and vignette KG URLs now use [KG-Bioportal](https://github.com/ncbo/kg-bioportal), replacing the archived KG-OBO graphs formerly hosted at kghub.io/kg-obo/ (#92).
