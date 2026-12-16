@@ -2,7 +2,7 @@
 #'
 #' Computes the transitive closure of a graph, treating the specified
 #' predicate as transitive. Resulting edge predicates will the be the
-#' same, but have primary_knowledge_source set to transitive_<predicate>.
+#' same, but have primary_knowledge_source set to \code{transitive_<predicate>}.
 #'
 #' @return Graph with transitive edges added.
 #' @seealso [roll_up()], [transfer()], [descendants()], [ancestors()]

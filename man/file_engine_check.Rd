@@ -23,9 +23,11 @@ Attempts to connect to the specified file-based engine. Returns FALSE if the
 file is not available or not properly formatted.
 }
 \examples{
-\dontshow{if (file_engine_check("https://kghub.io/kg-obo/sepio/2023-06-13/sepio_kgx_tsv.tar.gz")) withAutoprint(\{ # examplesIf}
-print(file_engine_check("https://kghub.io/kg-obo/sepio/2023-06-13/sepio_kgx_tsv.tar.gz"))
-print(file_engine_check("https://no-such-host.kghub.io/sepio_kgx_tsv.tar.gz"))
+\dontshow{if (file_engine_check("https://github.com/ncbo/kg-bioportal/releases/download/data-2026.09.14-32/SEPIO.tar.gz")) withAutoprint(\{ # examplesIf}
+sepio_url <- paste0("https://github.com/ncbo/kg-bioportal/",
+                    "releases/download/data-2026.09.14-32/SEPIO.tar.gz")
+print(file_engine_check(sepio_url))
+print(file_engine_check("https://no-such-host.example.com/SEPIO.tar.gz"))
 print(file_engine_check(system.file("extdata", "mondo_kgx_tsv.tar.gz", package = "monarchr")))
 print(file_engine_check(system.file("extdata", "nosuch_kgx_tsv.tar.gz", package = "monarchr")))
 \dontshow{\}) # examplesIf}

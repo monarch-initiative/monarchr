@@ -57,3 +57,39 @@ test_that("monarch_semsim works", {
     # plot(sim |> graph_join(g1) |> graph_join(g2), node_color = paste(source, pcategory))
     # print(sim)
 })
+
+# a node present in both input graphs should yield a single node and a single
+# self-match edge, not duplicates (see issue #31)
+test_that("monarch_semsim handles nodes present in both graphs", {
+    suppressWarnings({
+        phenos1 <- monarch_engine() |>
+            fetch_nodes(query_ids = c("HP:0001763", "HP:0006316")) |>
+            activate(nodes) |>
+            mutate(source = "phenos1")
+
+        phenos2 <- monarch_engine() |>
+            fetch_nodes(query_ids = c("HP:0001763", "HP:0000678")) |>
+            activate(nodes) |>
+            mutate(source = "phenos2")
+    })
+
+    sim <- monarch_semsim(phenos1, phenos2, include_reverse = TRUE, keep_unmatched = TRUE)
+
+    # each node id appears exactly once, even though HP:0001763 is in both
+    # input graphs (with differing source columns)
+    all_ids <- unique(c(nodes(phenos1)$id, nodes(phenos2)$id))
+    expect_equal(nodes(sim) |> pull(id) |> sort(), sort(all_ids))
+
+    # the shared node best-matches itself in both directions; those are the
+    # same relationship and should appear as a single edge
+    self_matches <- edges(sim) |> filter(subject == "HP:0001763", object == "HP:0001763")
+    expect_equal(nrow(self_matches), 1)
+
+    # no duplicate edges overall
+    edges_df <- edges(sim) |> as_tibble()
+    expect_equal(nrow(edges_df), nrow(distinct(edges_df)))
+
+    # every node is subject of exactly one edge except the shared node, which
+    # is subject once (self-match) rather than twice
+    expect_equal(edges(sim) |> pull(subject) |> sort(), sort(all_ids))
+})

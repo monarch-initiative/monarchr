@@ -1,3 +1,15 @@
+# monarchr 2.99.2
+
+## Bug fixes
+
+* `monarch_semsim()` now handles nodes present in both input graphs correctly: the shared node appears once (previously it could be duplicated when user-added node columns differed between the graphs), with a single self-match edge when `include_reverse = TRUE` (#31).
+
+## Other changes
+
+* Example and vignette KG URLs now use [KG-Bioportal](https://github.com/ncbo/kg-bioportal), replacing the archived KG-OBO graphs formerly hosted at kghub.io/kg-obo/ (#92).
+* Fixed `R CMD check --as-cran` NOTE items: the `Description` field no longer starts with the package name, the README license badge links to a valid CRAN license URL, the OMIM link in the visualization vignette uses NCBI's OMIM page (omim.org blocks automated URL checks), and the literal `<predicate>` in the `transitive_closure()` docs no longer trips HTML validation.
+* Widened a live-KG node-count tolerance in the `expand()` tests to accommodate Monarch KG growth.
+
 # monarchr 2.99.1
 
 ## Bug fixes
