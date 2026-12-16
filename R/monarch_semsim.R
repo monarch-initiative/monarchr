@@ -132,6 +132,9 @@ monarch_semsim <- function(query_graph,
 
     if (include_reverse) {
         keep_edges_df <- rbind(keep_edges_df, parse_best_matches(response_content$object_best_matches))
+        # a node present in both graphs best-matches itself in both directions;
+        # these are the same relationship, so keep only one edge (issue #31)
+        keep_edges_df <- distinct(keep_edges_df)
     }
 
     if (keep_unmatched) {
@@ -140,10 +143,15 @@ monarch_semsim <- function(query_graph,
         mentioned_ids <- unique(c(keep_edges_df$subject, keep_edges_df$object))
     }
 
+    # graph_join joins over all shared columns, so a node present in both
+    # graphs with differing metadata (e.g. a user-added column) would appear
+    # twice; keep one row per id, preferring the query graph's version, which
+    # graph_join places first (issue #31)
     nodes_df <- query_graph |>
         graph_join(target_graph) |>
         nodes() |>
-        filter(id %in% mentioned_ids)
+        filter(id %in% mentioned_ids) |>
+        distinct(id, .keep_all = TRUE)
 
     g <- tbl_kgx(nodes = nodes_df, edges = keep_edges_df, attach_engine = get_engine(query_graph, fail_if_missing = FALSE))
 
