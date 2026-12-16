@@ -85,7 +85,7 @@ Backed by `tidygraph` and `igraph`, `monarchr` is part of a larger ecosystem of 
 
 # Engines
 
-Two kinds of engines are supported, providing largely the same functionality: one supporting access to [Neo4j graph databases](https://neo4j.com/), and another supporting file-based access to TSV-formatted `.tar.gz` KGs hosted at [kghub.io](https://kghub.io). Regardless of source, KGs must conform to the [KGX specification](https://github.com/biolink/kgx).
+Two kinds of engines are supported, providing largely the same functionality: one supporting access to [Neo4j graph databases](https://neo4j.com/), and another supporting file-based access to TSV-formatted `.tar.gz` KGs, such as those hosted by [KG-Hub](https://kghub.io) or [KG-Bioportal](https://github.com/ncbo/kg-bioportal). Regardless of source, KGs must conform to the [KGX specification](https://github.com/biolink/kgx).
 
 The most accessible engine provided by `monarchr` is the `monarch_engine()`, designed specifically to access the cloud-hosted [Monarch Initiative](https://monarchinitiative.org) KG.
 
@@ -103,7 +103,7 @@ Finally, the `file_engine()` provides KG access to KGX-formatted, `.tar.gz` file
 
 ```{r}
 filename <- system.file("extdata", "eds_marfan_kg.tar.gz", package = "monarchr")
-# filename <- "https://kghub.io/kg-obo/mondo/2024-03-04/mondo_kgx_tsv.tar.gz"
+# filename <- "https://github.com/ncbo/kg-bioportal/releases/download/data-2026.12.01-35/MONDO.tar.gz"
 
 eds_marfan_kg <- file_engine(filename)
 ```
