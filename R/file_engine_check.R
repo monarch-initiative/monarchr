@@ -12,7 +12,9 @@
 #'         otherwise.
 #' @export
 #' @examplesIf file_engine_check("https://github.com/ncbo/kg-bioportal/releases/download/data-2026.09.14-32/SEPIO.tar.gz")
-#' print(file_engine_check("https://github.com/ncbo/kg-bioportal/releases/download/data-2026.09.14-32/SEPIO.tar.gz"))
+#' sepio_url <- paste0("https://github.com/ncbo/kg-bioportal/",
+#'                     "releases/download/data-2026.09.14-32/SEPIO.tar.gz")
+#' print(file_engine_check(sepio_url))
 #' print(file_engine_check("https://no-such-host.example.com/SEPIO.tar.gz"))
 #' print(file_engine_check(system.file("extdata", "mondo_kgx_tsv.tar.gz", package = "monarchr")))
 #' print(file_engine_check(system.file("extdata", "nosuch_kgx_tsv.tar.gz", package = "monarchr")))

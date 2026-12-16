@@ -1,9 +1,9 @@
 monarchr
 ================
 [![License: MIT + file
-LICENSE](https://img.shields.io/badge/license-MIT%20+%20file%20LICENSE-blue.svg)](https://cran.r-project.org/web/licenses/MIT%20+%20file%20LICENSE)
+LICENSE](https://img.shields.io/badge/license-MIT%20+%20file%20LICENSE-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 [![](https://img.shields.io/badge/doi-10.5281/zenodo.14553217-blue.svg)](https://doi.org/10.5281/zenodo.14553217)
-[![](https://img.shields.io/badge/devel%20version-2.99.0-black.svg)](https://github.com/monarch-initiative/monarchr)
+[![](https://img.shields.io/badge/devel%20version-2.99.1-black.svg)](https://github.com/monarch-initiative/monarchr)
 [![](https://img.shields.io/github/languages/code-size/monarch-initiative/monarchr.svg)](https://github.com/monarch-initiative/monarchr)
 [![](https://img.shields.io/github/last-commit/monarch-initiative/monarchr.svg)](https://github.com/monarch-initiative/monarchr/commits/main)
 <br> [![R build
@@ -13,13 +13,13 @@ status](https://github.com/monarch-initiative/monarchr/workflows/rworkflows/badg
 <h4>\
 Authors: <i>Shawn O’Neil, Brian Schilder</i>\
 </h4>
-README updated: <i>Oct-01-2026</i>
+README updated: <i>Dec-16-2026</i>
 
 <!-- To modify Package/Title/Description/Authors fields, edit the DESCRIPTION file -->
 
 ## monarchr: Monarch Knowledge Graph Queries
 
-monarchr provides a tidy interface for querying and analyzing biomedical
+Provides a tidy interface for querying and analyzing biomedical
 knowledge graphs (KGs), including the Monarch Initiative KG, which
 integrates data on biological entities such as genes, disease, and
 phenotypes, and the relationships between them within and across

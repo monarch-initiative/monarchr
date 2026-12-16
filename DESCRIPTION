@@ -2,7 +2,7 @@ Package: monarchr
 Type: Package
 Depends: R (>= 4.4.0)
 Title: Monarch Knowledge Graph Queries
-Description: monarchr provides a tidy interface for querying and analyzing
+Description: Provides a tidy interface for querying and analyzing
     biomedical knowledge graphs (KGs), including the Monarch Initiative KG,
     which integrates data on biological entities such as genes, disease, and 
     phenotypes, and the
@@ -14,7 +14,7 @@ Description: monarchr provides a tidy interface for querying and analyzing
     manipulated with dplyr verbs and joined with other graphs. The package
     also provides transitive closure and reduction, aggregation over
     ontology hierarchies, and graph visualization.
-Version: 2.99.1
+Version: 2.99.2
 URL: https://github.com/monarch-initiative/monarchr
 BugReports: https://github.com/monarch-initiative/monarchr/issues
 Authors@R:

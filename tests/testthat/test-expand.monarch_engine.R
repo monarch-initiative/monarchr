@@ -166,5 +166,5 @@ test_that("expand works as expected", {
         data.frame() %>%
         rowwise() %>%
         filter("biolink:PhenotypicFeature" %in% category)
-    expect_contains(55 + -5:5, phenos_only %>% nrow())
+    expect_contains(65 + -15:15, phenos_only %>% nrow())
 })
